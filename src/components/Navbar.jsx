@@ -6,7 +6,7 @@ const LINKS = [
   { label: "Contact", href: "#contact" },
 ];
 
-export default function Navbar({ name = "Your Name" }) {
+export default function Navbar({ name = "imprlanass" }) {
   const [open, setOpen] = useState(false);
 
   // Close on Escape and stop the page scrolling behind the menu
