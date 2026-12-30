@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 
 const LINKS = [
   { label: "Work", href: "#work" },
@@ -6,7 +7,7 @@ const LINKS = [
   { label: "Contact", href: "#contact" },
 ];
 
-export default function Navbar({ name = "imprlanass" }) {
+export default function Navbar({ name = "Your Name" }) {
   const [open, setOpen] = useState(false);
 
   // Close on Escape and stop the page scrolling behind the menu
@@ -35,6 +36,13 @@ export default function Navbar({ name = "imprlanass" }) {
         className="fixed inset-x-0 top-0 z-50 flex items-center justify-between py-6 text-white"
         style={{ paddingInline: "3vw" }}
       >
+        {/* glass that fades out into the page, so there is no hard edge */}
+        {!open && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 bg-linear-to-b from-[#161616] to-transparent backdrop-blur-md mask-[linear-gradient(to_bottom,black_40%,transparent)]"
+          />
+        )}
         <a
           href="#"
           onClick={() => setOpen(false)}
@@ -96,16 +104,15 @@ export default function Navbar({ name = "imprlanass" }) {
               </span>
             </span>
 
-            <span
+            <ArrowUpRight
               aria-hidden="true"
-              className="ml-auto self-center"
+              className="ml-auto shrink-0 self-center"
               style={{
                 color: "#2ee676",
-                fontSize: "clamp(1.8rem, 4.5vw, 4rem)",
+                width: "clamp(1.8rem, 4.5vw, 4rem)",
+                height: "clamp(1.8rem, 4.5vw, 4rem)",
               }}
-            >
-              ↗
-            </span>
+            />
 
             <span
               aria-hidden="true"
